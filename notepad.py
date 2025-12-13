@@ -1,9 +1,5 @@
 import tkinter as tk
-from tkinter import (
-    Text,
-    Tk,
-    filedialog,
-)
+from tkinter import Text, Tk, filedialog, messagebox
 
 import ttkbootstrap as ttk
 
@@ -54,12 +50,25 @@ class Notepad:
 
         # Setup the load file button and place it into the buttons container
         self.load_button: ttk.Button = ttk.Button(
-            self.button_frame, text="Load", command=self.__load_file
+            self.button_frame,
+            text="Load",
+            command=self.__load_file,
+            bootstyle="outline",
         )
         self.load_button.pack(side=tk.LEFT)
 
     def __save_file(self) -> None:
-        file_path: str = filedialog.asksaveasfilename(
+        content = self.text_area.get(1.0, tk.END)
+        if not len(content.strip()):
+            save_empty = messagebox.askyesno(
+                message="Are you sure you want to save an empty file?",
+                title="Save empty file",
+            )
+            if not save_empty:
+                # User cancelled file saving
+                return
+
+        file_path = filedialog.asksaveasfilename(
             defaultextension=".txt",
             filetypes=[("Text files", "*.txt"), ("All files", "*.*")],
         )
@@ -68,7 +77,6 @@ class Notepad:
             return
 
         try:
-            content = self.text_area.get(1.0, tk.END)
             self.__storage_service.save_file(file_path, content)
 
             print(f"File saved to: {file_path}")
@@ -76,7 +84,7 @@ class Notepad:
             print(f"Error saving file: {e}")
 
     def __load_file(self) -> None:
-        file_path: str = filedialog.askopenfilename(
+        file_path = filedialog.askopenfilename(
             defaultextension=".txt",
             filetypes=[("Text files", "*.txt"), ("All files", "*.*")],
         )
