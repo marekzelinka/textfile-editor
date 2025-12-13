@@ -1,9 +1,12 @@
+import logging
 import tkinter as tk
 from tkinter import Text, Tk, filedialog, messagebox
 
 import ttkbootstrap as ttk
 
 from notepad_storage import NotepadStorageService
+
+logger = logging.getLogger(__name__)
 
 
 class Notepad:
@@ -79,9 +82,9 @@ class Notepad:
         try:
             self.__storage_service.save_file(file_path, content)
 
-            print(f"File saved to: {file_path}")
+            logger.debug(f"File saved to: {file_path}")
         except IOError as e:
-            print(f"Error saving file: {e}")
+            logger.debug(f"Error saving file: {e}")
 
     def __load_file(self) -> None:
         file_path = filedialog.askopenfilename(
@@ -102,9 +105,9 @@ class Notepad:
             # Insert new content
             self.text_area.insert(tk.INSERT, content)
 
-            print(f"File loaded from: {file_path}")
+            logger.debug(f"File loaded from: {file_path}")
         except IOError as e:
-            print(f"Error loading file: {e}")
+            logger.debug(f"Error loading file: {e}")
 
     def run(self) -> None:
         self.root.mainloop()
