@@ -62,7 +62,7 @@ wheels = [
 ]
 
 [[package]]
-name = "textfile-editor"
+name = "tkinter-notepad"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

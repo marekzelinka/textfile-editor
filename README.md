@@ -31,13 +31,13 @@ This project uses the modern `pyproject.toml` standard for dependency management
 2.  **Clone the repository:**
 
     ```sh
-    git clone https://github.com/marekzelinka/textfile-editor
+    git clone https://github.com/marekzelinka/tkinter-notepad
     ```
 
 3.  **Navigate to the project directory:**
 
     ```sh
-    cd textfile-editor
+    cd tkinter-notepad
     ```
 
 4.  **Install dependencies** using `uv sync`, which reads from `pyproject.toml` and `uv.lock`:
