@@ -30,7 +30,7 @@ class Notepad:
 
         # Create the textarea and place it into the notepad container
         self.text_area: Text = Text(
-            text_frame, wrap="word", undo=True, font=("Times", 12)
+            text_frame, wrap="word", undo=True, font=("TkDefaultFont", 12)
         )
         self.text_area.grid(row=0, column=0, sticky="NSEW")
 
