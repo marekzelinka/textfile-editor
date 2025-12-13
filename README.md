@@ -1,10 +1,10 @@
-# Textfile Editor
+# TKinter Nodepad
 
 A simple text notepad made using **tkinter** and **Python**, allows you to save and load text files.
 
 ## Overview
 
-The **Textfile Editor** is a simple desktop application designed to help users edit and save textfiles.
+The **TKinter Nodepad** is a simple desktop application designed to help users edit and save textfiles.
 
 ## Features
 
